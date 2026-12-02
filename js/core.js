@@ -188,6 +188,8 @@ CC.copy = async (text, msg) => {
 };
 CC.download = (name, mime, text) => { const a = document.createElement('a'), u = URL.createObjectURL(new Blob([text], { type: mime + ';charset=utf-8' })); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 3000); };
 
+CC.downloadB64 = (name, mime, b64) => { const bin = atob(b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); const a = document.createElement('a'), u = URL.createObjectURL(new Blob([u8], { type: mime })); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); };
+
 let modalStack = [];
 CC.modal = o => new Promise(resolve => {
   const ov = document.createElement('div'); ov.className = 'ov';
